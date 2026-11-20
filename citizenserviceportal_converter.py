@@ -9,10 +9,31 @@ Features:
 - Optional consolidated Excel output (e.g., D:\BANGALORE_URBAN_Consolidated_2026.xlsx)
 
 Usage:
-    python citizenserviceportal_converter_v3.py
-    python citizenserviceportal_converter_v3.py --max-hours 7.5 --workers 8
-    python citizenserviceportal_converter_v3.py --only "BANGALORE URBAN" --consolidated "D:\BANGALORE_URBAN_Consolidated_2026.xlsx"
-    python citizenserviceportal_converter_v3.py --overwrite --redo-check
+    python citizenserviceportal_converter.py
+    python citizenserviceportal_converter.py --max-hours 7.5 --workers 8
+    python citizenserviceportal_converter.py --only "BANGALORE URBAN" --consolidated "D:\BANGALORE_URBAN_Consolidated_2026.xlsx"
+    python citizenserviceportal_converter.py --overwrite --redo-check
+Requirements & Setup
+====================
+1. Python Version:
+   - Python 3.8+
+
+2. Python Packages (install via pip):
+   pip install numpy openpyxl pillow pytesseract pymupdf
+
+3. System / External Dependencies:
+   - Tesseract OCR (required):
+     * Windows: Download & install from https://github.com/UB-Mannheim/tesseract/wiki
+       (Default checked paths: C:\\Program Files\\Tesseract-OCR\\tesseract.exe
+        or set environment variable TESSERACT_CMD)
+     * Linux (Debian/Ubuntu): sudo apt install tesseract-ocr
+     * macOS: brew install tesseract
+   - Poppler (optional fallback ONLY if `pymupdf` is not installed):
+     * Provides `pdfinfo` and `pdftoppm` on PATH
+
+4. Optional Performance Folder:
+   - `tessdata_fast/` folder containing `eng.traineddata` placed next to this script
+     or in the current working directory (automatically used if present).
 """
 
 import os
